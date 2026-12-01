@@ -1,26 +1,606 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* =========================================
+   01. THEME CONFIGURATION
+========================================= */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-bengali);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* =========================================
+   02. ROOT VARIABLES
+========================================= */
+
+:root {
+  --background: #ffffff;
+  --foreground: #111827;
+
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+
+  --secondary: #0f172a;
+
+  --muted: #64748b;
+  --border: #e2e8f0;
+
+  --card: #ffffff;
+
+  --radius: 16px;
+
+  --container-width: 1280px;
+}
+
+.dark {
+  --background: #09090b;
+  --foreground: #f8fafc;
+
+  --secondary: #f8fafc;
+
+  --muted: #a1a1aa;
+  --border: #27272a;
+
+  --card: #18181b;
+}
+
+/* =========================================
+   03. RESET
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+
+  scroll-padding-top: 100px;
+
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
+  min-height: 100vh;
+
+  margin: 0;
+  padding: 0;
+
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+
+  font-family:
+    var(--font-bengali),
+    "Noto Sans Bengali",
+    sans-serif;
+
+  font-size: 16px;
+  font-weight: 400;
+
+  line-height: 1.8;
+  letter-spacing: 0;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  text-rendering: optimizeLegibility;
+
+  overflow-x: hidden;
+}
+
+/* =========================================
+   04. CONTAINER
+========================================= */
+
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+
+  margin-left: auto;
+  margin-right: auto;
+
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+/* =========================================
+   05. TYPOGRAPHY
+========================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-top: 0;
+  margin-bottom: 16px;
+
+  font-family:
+    var(--font-bengali),
+    sans-serif;
+
+  font-weight: 700;
+
+  line-height: 1.5;
+
+  letter-spacing: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.8rem);
+}
+
+h2 {
+  font-size: clamp(1.7rem, 4vw, 2.8rem);
+}
+
+h3 {
+  font-size: clamp(1.25rem, 3vw, 1.7rem);
+}
+
+h4 {
+  font-size: 1.15rem;
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: 16px;
+
+  font-family:
+    var(--font-bengali),
+    sans-serif;
+
+  font-size: 16px;
+
+  line-height: 1.9;
+
+  font-weight: 400;
+}
+
+/* =========================================
+   06. SLIGHT RIGHT SPACING
+========================================= */
+
+/*
+   লেখাগুলো সামান্য ডানদিকে রাখার জন্য।
+   পুরো ওয়েবসাইট Right Align হবে না।
+*/
+
+main h1,
+main h2,
+main h3,
+main h4,
+main p,
+footer h2,
+footer h3,
+footer p {
+  padding-left: 5px;
+}
+
+/* =========================================
+   07. LINKS
+========================================= */
+
+a {
+  color: inherit;
+
+  text-decoration: none;
+
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+/* =========================================
+   08. BUTTONS
+========================================= */
+
+button {
+  font-family:
+    var(--font-bengali),
+    sans-serif;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.35);
+
+  outline-offset: 3px;
+}
+
+/* =========================================
+   09. INPUTS
+========================================= */
+
+input,
+textarea,
+select {
+  font-family:
+    var(--font-bengali),
+    sans-serif;
+
+  font-size: 15px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #94a3b8;
+
+  opacity: 1;
+}
+
+/* =========================================
+   10. IMAGES
+========================================= */
+
+img {
+  display: block;
+
+  max-width: 100%;
+  height: auto;
+}
+
+picture {
+  display: block;
+}
+
+/* =========================================
+   11. SECTION SPACING
+========================================= */
+
+section {
+  position: relative;
+
+  width: 100%;
+}
+
+section + section {
+  scroll-margin-top: 90px;
+}
+
+/* =========================================
+   12. CARD DESIGN
+========================================= */
+
+.card {
+  background: var(--card);
+
+  border: 1px solid var(--border);
+
+  border-radius: var(--radius);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 12px 30px rgba(15, 23, 42, 0.08);
+}
+
+/* =========================================
+   13. GRADIENT TEXT
+========================================= */
+
+.gradient-text {
+  background: linear-gradient(
+    90deg,
+    #2563eb,
+    #7c3aed,
+    #06b6d4
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+}
+
+/* =========================================
+   14. SECTION HEADING
+========================================= */
+
+.section-heading {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+
+  font-weight: 800;
+
+  line-height: 1.5;
+
+  margin-bottom: 16px;
+}
+
+.section-description {
+  max-width: 720px;
+
+  font-size: 16px;
+
+  line-height: 1.9;
+
+  color: var(--muted);
+}
+
+/* =========================================
+   15. NAVBAR
+========================================= */
+
+header {
+  width: 100%;
+
+  z-index: 50;
+}
+
+header nav {
+  font-family:
+    var(--font-bengali),
+    sans-serif;
+}
+
+header nav a {
+  transition: color 0.2s ease;
+}
+
+/* =========================================
+   16. HERO SECTION
+========================================= */
+
+.hero-section {
+  position: relative;
+
+  overflow: hidden;
+}
+
+.hero-section h1 {
+  font-weight: 800;
+
+  line-height: 1.4;
+}
+
+.hero-section p {
+  max-width: 680px;
+
+  line-height: 1.95;
+}
+
+/* =========================================
+   17. NEWS & EVENTS
+========================================= */
+
+.news-card,
+.event-card {
+  height: 100%;
+
+  border: 1px solid var(--border);
+
+  border-radius: var(--radius);
+
+  overflow: hidden;
+
+  background: var(--card);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.news-card:hover,
+.event-card:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 12px 28px rgba(15, 23, 42, 0.08);
+}
+
+/* =========================================
+   18. CAMPUS GALLERY
+========================================= */
+
+.campus-gallery img {
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+  transition: transform 0.5s ease;
+}
+
+.campus-gallery img:hover {
+  transform: scale(1.04);
+}
+
+/* =========================================
+   19. FOOTER
+========================================= */
+
+footer {
+  width: 100%;
+
+  font-family:
+    var(--font-bengali),
+    sans-serif;
+}
+
+footer p {
+  line-height: 1.9;
+}
+
+footer a {
+  transition:
+    color 0.2s ease,
+    padding-left 0.2s ease;
+}
+
+footer a:hover {
+  color: var(--primary);
+}
+
+/* =========================================
+   20. SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* =========================================
+   21. TEXT SELECTION
+========================================= */
+
+::selection {
+  background: #2563eb;
+
+  color: #ffffff;
+}
+
+/* =========================================
+   22. RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+  .container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  h1 {
+    line-height: 1.45;
+  }
+
+  .section-heading {
+    line-height: 1.5;
+  }
+}
+
+/* =========================================
+   23. RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 640px) {
+  body {
+    font-size: 15px;
+
+    line-height: 1.85;
+  }
+
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  h1 {
+    font-size: 2rem;
+
+    line-height: 1.45;
+  }
+
+  h2 {
+    font-size: 1.65rem;
+
+    line-height: 1.5;
+  }
+
+  h3 {
+    font-size: 1.2rem;
+  }
+
+  p {
+    font-size: 14px;
+
+    line-height: 1.9;
+  }
+
+  main h1,
+  main h2,
+  main h3,
+  main h4,
+  main p,
+  footer h2,
+  footer h3,
+  footer p {
+    padding-left: 3px;
+  }
+
+  .section-heading {
+    margin-bottom: 12px;
+  }
+
+  .section-description {
+    font-size: 14px;
+  }
+}
+
+/* =========================================
+   24. SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  p {
+    font-size: 14px;
+  }
+}
+
+/* =========================================
+   25. ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+
+    animation-duration: 0.01ms !important;
+
+    animation-iteration-count: 1 !important;
+
+    transition-duration: 0.01ms !important;
+  }
 }
