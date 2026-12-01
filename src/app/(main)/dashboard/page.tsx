@@ -1,4 +1,4 @@
-﻿import NotificationNavLink from "@/components/notifications/NotificationNavLink";
+import NotificationNavLink from "@/components/notifications/NotificationNavLink";
 import Link from "next/link";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
@@ -17,7 +17,8 @@ import {
   ShieldCheck,
   ShoppingBag,
   UserRound,
-, Users} from "lucide-react";
+  Users,
+} from "lucide-react";
 
 import { auth } from "@/lib/auth";
 import LogoutButton from "@/components/auth/LogoutButton";
